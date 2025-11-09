@@ -1,0 +1,55 @@
+[project]
+name = "lov-project"
+version = "0.1.0"
+description = "Simple, notebook-first urban planning project"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Alan Synn", email = "alan@alansynn.com" }]
+dependencies = [
+  "pandas>=2.2",
+  "geopandas>=1.0",
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "plotly>=5.22",
+  "folium>=0.16",
+  "python-dotenv>=1.0",
+  "jupyter>=1.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "ipykernel>=6.0"
+]
+
+[tool.uv]
+# uv configuration
+index-strategy = "first-index"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]  # Allow long lines in notebooks for map/chart strings
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-q"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["lov"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
