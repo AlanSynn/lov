@@ -1,5 +1,4 @@
 version: 2
-# managed by github-maintainer
 updates:
   - package-ecosystem: pip
     directory: "/"
